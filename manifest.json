@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Abductogram",
+  "version": "1.0.0",
+  "description": "Save Instagram photos, videos, carousels and stories in one click.",
+  "minimum_chrome_version": "111",
+  "permissions": ["downloads"],
+  "icons": { "16": "icons/16.png", "48": "icons/48.png", "128": "icons/128.png" },
+  "background": { "service_worker": "src/background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["src/page-bridge.js"],
+      "run_at": "document_start",
+      "world": "MAIN"
+    },
+    {
+      "matches": ["https://www.instagram.com/*"],
+      "js": ["src/lib.js", "src/content.js"],
+      "css": ["src/content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
